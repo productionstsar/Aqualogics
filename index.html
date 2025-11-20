@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AquaLogic — Water Sort Puzzle (Hard Mode)</title>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- HOME SCREEN -->
+  <section id="home" class="screen active">
+    <div class="center-card">
+      <div class="top-bar">
+        <div class="coin-display" title="Your Coins">💰 <span id="coinCount">0</span></div>
+      </div>
+
+      <h1 class="game-title">AquaLogic</h1>
+      <p class="tag"> Hard Mode</p>
+
+      <div class="home-controls">
+        <button id="btnPlay" class="btn primary">▶ Play</button>
+        <button id="btnLevels" class="btn">Levels</button>
+      </div>
+
+      <div class="home-footer">
+        <button id="soundToggle" class="icon-btn" title="Toggle Sound">🔊</button>
+        <div class="small">Unlocked: <span id="bestUnlocked">1</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEVEL SELECT SCREEN -->
+  <section id="levels" class="screen">
+    <div class="levels-panel center-card">
+      <header class="panel-head">
+        <button id="backFromLevels" class="btn subtle">← Back</button>
+        <h2>Choose Level</h2>
+        <div></div>
+      </header>
+      <div id="levelsGrid" class="levels-grid"></div>
+    </div>
+  </section>
+
+  <!-- GAME SCREEN -->
+  <section id="game" class="screen">
+    <div class="game-wrap">
+      <div class="hud">
+        <div class="left">
+          <button id="btnHome" class="btn subtle">🏠 Home</button>
+          <div class="level-name">Level <span id="levelLabel">1</span></div>
+        </div>
+        <div class="center">
+          <div class="meta">Moves left: <span id="movesLeft">--</span></div>
+          <div class="meta">Time left: <span id="timeLeft">--:--</span></div>
+        </div>
+        <div class="right">
+          <div class="meta">💰 <span id="coinsInGame">0</span></div>
+        </div>
+      </div>
+
+      <div id="playArea" class="play-area"></div>
+
+      <!-- FOOTER POWERS -->
+      <div class="powers-bar" id="powersBar">
+        <div class="power" id="undoPower" role="button">
+          <div class="power-icon">↶</div>
+          <div class="power-name">Undo</div>
+          <div class="power-cost">Cost: <span id="undoCost">20</span></div>
+          <div class="power-uses">Uses left: <span id="undoUses">5</span></div>
+        </div>
+
+        <div class="power" id="shufflePower" role="button">
+          <div class="power-icon">🔀</div>
+          <div class="power-name">Shuffle</div>
+          <div class="power-cost">Cost: <span id="shuffleCost">40</span></div>
+          <div class="power-uses">Uses left: <span id="shuffleUses">3</span></div>
+        </div>
+
+        <div class="power" id="skipPower" role="button">
+          <div class="power-icon">⏭️</div>
+          <div class="power-name">Skip</div>
+          <div class="power-cost">Cost: <span id="skipCost">100</span></div>
+          <div class="power-uses">Uses left: <span id="skipUses">1</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WIN POPUP -->
+  <div id="winPopup" class="overlay hidden">
+    <div class="popup-card">
+      <h2>🎉 Congratulations!</h2>
+      <p class="popup-text">You earned <strong id="popupReward">+0</strong> coins</p>
+      <div class="popup-actions">
+        <button id="nextLevelBtn" class="btn primary">Next Level ▶</button>
+        <button id="closePopupBtn" class="btn subtle">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">Level Complete!</div>
+
+  <!-- game scripts -->
+  <script src="script.js"></script>
+
+<script type="text/javascript">
+   window.SDK_OPTIONS = {
+      gameId: "rww5qwbfee8ozz61ixqlyzwa915t9ebo",
+      onEvent: function (a) {
+         switch (a.name) {
+            case "SDK_GAME_PAUSE":
+               console.log("Game paused");
+               break;
+            case "SDK_GAME_START":
+               console.log("Ad finished");
+               break;
+            case "SDK_READY":
+               console.log("SDK Ready");
+               break;
+            case "SDK_ERROR":
+               console.log("SDK Error");
+               break;
+         }
+      }
+   };
+   (function (a, b, c) {
+      var d = a.getElementsByTagName(b)[0];
+      if (!a.getElementById(c)) {
+         var e = a.createElement(b);
+         e.id = c;
+         e.src = "https://api.gamemonetize.com/sdk.js";
+         d.parentNode.insertBefore(e, d);
+      }
+   })(document, "script", "gamemonetize-sdk");
+</script>
+
+</body>
+</html>
